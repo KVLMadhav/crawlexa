@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102e2a">
+  <meta name="csrf-token" th:content="${_csrf.token}">
+  <meta name="csrf-header" th:content="${_csrf.headerName}">
+  <title th:text="${title} + ' · Crawlexa'">Crawlexa</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/app.css?v=crawlexa-1">
+  <script src="/assets/app.js?v=crawlexa-1" defer></script>
+</head>
+<body>
+<a th:fragment="brand" href="/" class="brand" aria-label="Crawlexa home">
+  <span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M28 11a12 12 0 1 0 0 18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="m23 20 5 5 8-10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span>crawlexa</span><span class="brand-sub">Website intelligence</span>
+</a>
+<header th:fragment="header" class="topbar">
+  <a class="skip" href="#main">Skip to content</a>
+  <a th:replace="~{fragments :: brand}"></a>
+  <nav aria-label="Main navigation">
+    <a href="/">Audits</a><a href="/admin">Workspace</a>
+    <form method="post" th:action="@{/logout}"><button class="text-button" type="submit">Sign out</button></form>
+  </nav>
+</header>
+<footer th:fragment="footer"><strong>Crawlexa</strong><span>A clearer site. A smarter next step.</span><span>Report times in UTC</span></footer>
+</body>
+</html>

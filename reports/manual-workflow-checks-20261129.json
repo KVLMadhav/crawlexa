@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-11-28T20:16:54.3630242Z",
+  "firstCreation": 202,
+  "repeatCreation": 202,
+  "sameAuditId": true,
+  "differentBodyConflict": 409,
+  "cancelHttp": 200,
+  "cancelledAuditStatus": "CANCELLED",
+  "jsonAuditId": "deb544be-b35b-42b9-bb4a-211325f512c5",
+  "csvFindingRows": 108,
+  "reportFindingRows": 108,
+  "independentCoreScore": 83.33333333333333,
+  "storedCoreScore": 83.33333333333333
+}

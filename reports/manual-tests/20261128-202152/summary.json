@@ -1,0 +1,134 @@
+[
+  {
+    "id": "cfae9e36-5bc0-43f2-8c64-407876d26e88",
+    "url": "https://plausible.io/",
+    "status": "PARTIAL",
+    "aiStatus": "NOT_REQUESTED",
+    "createdAt": "2026-11-28T20:21:52.426167Z",
+    "configuration": {
+      "maxDepth": 3,
+      "maxPages": 8,
+      "startedAt": "2026-11-28T20:21:53.502592700Z",
+      "userAgent": "SignalAudit/1.0",
+      "maxRequests": 80,
+      "maxDestinations": 40,
+      "performanceEnabled": true,
+      "auditDeadlineSeconds": 240
+    },
+    "pages": 8,
+    "destinations": 40,
+    "requests": 45,
+    "core": {
+      "value": 79.6875,
+      "measuredGroups": 4,
+      "eligibleGroups": 5,
+      "completeness": 0.8,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "extended": {
+      "value": 74.10714285714286,
+      "measuredGroups": 7,
+      "eligibleGroups": 8,
+      "completeness": 0.875,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "metrics": [
+      {
+        "group": 1,
+        "name": "Titles & descriptions",
+        "score": 18.75,
+        "pass": 3,
+        "fail": 13,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 2,
+        "name": "Broken internal links",
+        "score": 100.0,
+        "pass": 40,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 3,
+        "name": "Crawl access & indexing",
+        "score": 100.0,
+        "pass": 16,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 4,
+        "name": "Canonical consistency",
+        "score": 100.0,
+        "pass": 8,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 5,
+        "name": "Measured page performance",
+        "score": null,
+        "pass": 0,
+        "fail": 0,
+        "unknown": 2,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 6,
+        "name": "Main headings",
+        "score": 100.0,
+        "pass": 8,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 7,
+        "name": "Image alternative text",
+        "score": 0.0,
+        "pass": 0,
+        "fail": 8,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 8,
+        "name": "Sitemap health & coverage",
+        "score": 100.0,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      }
+    ],
+    "performance": [
+      {
+        "url": "https://plausible.io/",
+        "lcpMs": null,
+        "cls": null,
+        "runs": 0,
+        "profile": "Mobile simulated",
+        "tool": "Lighthouse",
+        "timestamp": "2026-11-28T20:22:34.724750500Z",
+        "error": "Isolated browser measurement unavailable",
+        "configuration": {}
+      }
+    ],
+    "confirmedHttpErrors": []
+  }
+]

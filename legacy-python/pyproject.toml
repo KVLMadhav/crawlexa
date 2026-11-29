@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signal-seo"
+version = "0.1.0"
+description = "Evidence-first marketing website audits"
+requires-python = ">=3.12"
+dependencies = [
+ "fastapi", "uvicorn", "pydantic-settings", "httpx", "httpcore", "anyio",
+ "beautifulsoup4", "defusedxml", "sqlalchemy", "psycopg[binary]", "alembic",
+ "jinja2", "python-multipart", "pwdlib[argon2]", "google-genai", "tzdata"
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy", "types-beautifulsoup4", "pip-audit", "playwright"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["postgres: requires dedicated PostgreSQL database", "live: explicit external verification"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+files = ["app"]

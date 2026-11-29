@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Sign in · Signal{% endblock %}
+{% block content %}<section class="login-layout"><div><p class="eyebrow">YOUR WEBSITE, MORE CLEARLY</p><h1>Know what’s holding<br>your site back.</h1><p class="lead">Check search essentials, inspect the evidence, and decide what to fix next.</p><ul class="plain-list"><li>Eight transparent SEO checks</li><li>A five-metric assignment view</li><li>Saved reports and useful exports</li></ul></div>
+<form class="panel login-form" action="/login" method="post"><p class="eyebrow">PRIVATE WORKSPACE</p><h2>Welcome back</h2><p class="muted">Sign in to your marketing workspace.</p><input type="hidden" name="csrf" value="{{ csrf }}">
+{% if message %}<p class="notice danger" role="alert">{{ message }}</p>{% endif %}
+<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+<button type="submit">Sign in</button><p class="small muted">Need access? Ask your workspace administrator to create an account.</p></form></section>{% endblock %}

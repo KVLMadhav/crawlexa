@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sign in')}"></head>
+<body>
+<header class="topbar"><a class="skip" href="#main">Skip to content</a><a th:replace="~{fragments :: brand}"></a><span class="login-header-note">Your private audit workspace</span></header>
+<main id="main" class="login-layout">
+  <section class="login-story">
+    <p class="eyebrow">MEET CRAWLEXA</p>
+    <h1>A clearer site.<br> A smarter<br class="desktop"> next step.</h1>
+    <p class="lead">Turn your website’s search essentials into a practical plan, one measured finding at a time.</p>
+    <div class="login-points">
+      <p><strong>Explore with confidence</strong><br>Read-only checks leave your website unchanged.</p>
+      <p><strong>Understand every finding</strong><br>Trace the evidence back to its page or destination.</p>
+      <p><strong>Make your next move</strong><br>Use transparent scores and optional Gemini advice.</p>
+    </div>
+    <span class="story-watermark" aria-hidden="true">c</span>
+  </section>
+  <section class="panel login-card">
+    <p class="eyebrow">YOUR WORKSPACE AWAITS</p><h2>Welcome to Crawlexa.</h2>
+    <p class="muted">Sign in to explore your website’s next opportunity.</p>
+    <p th:if="${param.error}" class="notice error" role="alert">The account or password is incorrect, or login is temporarily limited. Please try again later.</p>
+    <p th:if="${param.logout}" class="notice" role="status">You have signed out.</p>
+    <form th:action="@{/login}" method="post">
+      <label for="username">Email address</label><input id="username" name="username" type="email" autocomplete="username" placeholder="you@company.com" required maxlength="254">
+      <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="72">
+      <button class="full" type="submit">Sign in</button>
+    </form>
+    <p class="small muted">Use your administrator-created account.<br>Private workspace · No public registration</p>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

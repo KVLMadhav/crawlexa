@@ -1,0 +1,69 @@
+server:
+  port: ${PORT:8095}
+  address: ${BIND_ADDRESS:127.0.0.1}
+  shutdown: graceful
+  error.include-message: never
+  servlet.session:
+    timeout: 8h
+    cookie:
+      http-only: true
+      same-site: strict
+      secure: ${SECURE_COOKIES:false}
+spring:
+  application.name: crawlexa
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://${DATABASE_HOST:127.0.0.1}:${DATABASE_PORT:55436}/${DATABASE_NAME:signal_java}}
+    username: ${POSTGRES_USER:signal}
+    password: ${POSTGRES_PASSWORD:signal-local-only}
+    hikari:
+      maximum-pool-size: 8
+      connection-timeout: 5000
+      connection-init-sql: SET idle_in_transaction_session_timeout = '30s'
+  flyway.enabled: true
+  session.jdbc.initialize-schema: never
+  lifecycle.timeout-per-shutdown-phase: 90s
+  jackson.serialization.write-dates-as-timestamps: false
+  thymeleaf.cache: true
+  task.scheduling:
+    pool.size: 3
+    shutdown.await-termination: true
+    shutdown.await-termination-period: 85s
+crawlexa:
+  bootstrap:
+    email: ${CRAWLEXA_ADMIN_EMAIL:}
+    password: ${CRAWLEXA_ADMIN_PASSWORD:}
+    password-file: ${CRAWLEXA_ADMIN_PASSWORD_FILE:}
+management:
+  endpoints.web.exposure.include: health,info,metrics
+  endpoint.health:
+    probes.enabled: true
+    show-details: never
+    group.readiness.include: readinessState,db
+signal:
+  mode: ${DEPLOYMENT_MODE:development}
+  worker: ${WORKER_ENABLED:true}
+  egress-verified: ${EGRESS_VERIFIED:false}
+  max-pages: ${MAX_PAGES:25}
+  max-depth: ${MAX_DEPTH:3}
+  max-destinations: ${MAX_DESTINATIONS:150}
+  max-requests: ${MAX_REQUESTS:220}
+  deadline-seconds: ${AUDIT_DEADLINE_SECONDS:240}
+  fetch-seconds: ${FETCH_TIMEOUT_SECONDS:12}
+  retention-days: ${RETENTION_DAYS:30}
+  performance-enabled: ${PERFORMANCE_ENABLED:false}
+  performance-url: ${PERFORMANCE_URL:http://127.0.0.1:8096}
+  llm-enabled: ${LLM_ENABLED:false}
+  gemini-api-key: ${GEMINI_API_KEY:}
+  gemini-model: ${GEMINI_MODEL:}
+  provider-limits-verified: ${LLM_PROVIDER_LIMITS_VERIFIED:false}
+  llm-max-input-tokens: ${LLM_MAX_INPUT_TOKENS:3000}
+  llm-max-output-tokens: ${LLM_MAX_OUTPUT_TOKENS:1000}
+  llm-requests-per-minute: ${LLM_REQUESTS_PER_MINUTE:2}
+  llm-requests-per-day: ${LLM_REQUESTS_PER_DAY:20}
+  llm-input-tokens-per-minute: ${LLM_INPUT_TOKENS_PER_MINUTE:8000}
+  llm-total-tokens-per-day: ${LLM_TOTAL_TOKENS_PER_DAY:60000}
+logging:
+  level:
+    org.springframework.ai: WARN
+    com.google.genai: ERROR
+    org.apache.hc.client5.http: WARN

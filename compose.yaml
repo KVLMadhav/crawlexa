@@ -1,0 +1,126 @@
+name: signal-java
+x-java-environment: &java_env
+  DATABASE_URL: jdbc:postgresql://db:5432/signal_java
+  POSTGRES_USER: signal
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-signal-local-only}
+  DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-development}
+  SECURE_COOKIES: ${SECURE_COOKIES:-false}
+  EGRESS_VERIFIED: ${EGRESS_VERIFIED:-false}
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: signal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-signal-local-only}
+      POSTGRES_DB: signal_java
+    ports: ["127.0.0.1:55436:5432"]
+    volumes: ["java_pgdata:/var/lib/postgresql/data"]
+    networks: [data, frontend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U signal -d signal_java"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    init: true
+    build: .
+    ports: ["127.0.0.1:8095:8095"]
+    environment:
+      <<: *java_env
+      WORKER_ENABLED: "false"
+      CRAWLEXA_ADMIN_EMAIL: ${CRAWLEXA_ADMIN_EMAIL:-}
+      CRAWLEXA_ADMIN_PASSWORD: ${CRAWLEXA_ADMIN_PASSWORD:-}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [data, frontend]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    restart: unless-stopped
+  worker:
+    init: true
+    build: .
+    environment:
+      <<: *java_env
+      WORKER_ENABLED: "true"
+      PORT: "8098"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_PROVIDER_LIMITS_VERIFIED: ${LLM_PROVIDER_LIMITS_VERIFIED:-false}
+      LLM_MAX_INPUT_TOKENS: ${LLM_MAX_INPUT_TOKENS:-3000}
+      LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-1000}
+      LLM_REQUESTS_PER_MINUTE: ${LLM_REQUESTS_PER_MINUTE:-2}
+      LLM_REQUESTS_PER_DAY: ${LLM_REQUESTS_PER_DAY:-20}
+      LLM_INPUT_TOKENS_PER_MINUTE: ${LLM_INPUT_TOKENS_PER_MINUTE:-8000}
+      LLM_TOTAL_TOKENS_PER_DAY: ${LLM_TOTAL_TOKENS_PER_DAY:-60000}
+      PERFORMANCE_ENABLED: ${PERFORMANCE_ENABLED:-false}
+      PERFORMANCE_URL: http://browser:8096
+      MAX_PAGES: ${MAX_PAGES:-25}
+      MAX_DESTINATIONS: ${MAX_DESTINATIONS:-150}
+      MAX_REQUESTS: ${MAX_REQUESTS:-220}
+      MAX_DEPTH: ${MAX_DEPTH:-3}
+      AUDIT_DEADLINE_SECONDS: ${AUDIT_DEADLINE_SECONDS:-240}
+      FETCH_TIMEOUT_SECONDS: ${FETCH_TIMEOUT_SECONDS:-12}
+      RETENTION_DAYS: ${RETENTION_DAYS:-30}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [data, egress, browser]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    stop_grace_period: 90s
+    restart: unless-stopped
+  proxy:
+    profiles: [performance]
+    image: signal-seo-proxy:latest
+    build: ./infra/proxy
+    networks: [browser, egress]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/run", "/tmp", "/var/log/squid", "/var/spool/squid"]
+    mem_limit: 256m
+  browser:
+    init: true
+    profiles: [performance]
+    image: signal-seo-browser:latest
+    build: ./infra/browser
+    environment:
+      EGRESS_PROXY: http://proxy:3128
+    depends_on: [proxy]
+    networks: [browser]
+    shm_size: 512m
+    mem_limit: 1536m
+    cpus: 2
+    pids_limit: 192
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true", "seccomp=./infra/browser/seccomp.json"]
+    read_only: true
+    tmpfs: ["/tmp:uid=10001,gid=10001", "/home/browser:uid=10001,gid=10001"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8096/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  lab-gateway:
+    profiles: [performance]
+    image: nginx:1.28-alpine
+    ports: ["127.0.0.1:8096:8080"]
+    volumes: ["./infra/browser/gateway.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [browser]
+    networks: [frontend, browser]
+    read_only: true
+    tmpfs: ["/var/cache/nginx", "/var/run", "/tmp"]
+    mem_limit: 64m
+volumes:
+  java_pgdata:
+networks:
+  frontend: {}
+  data: {internal: true}
+  browser: {internal: true}
+  egress: {}

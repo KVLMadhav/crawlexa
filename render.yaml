@@ -1,0 +1,63 @@
+# Browser-only hosted demo. Review Render's resource summary before deploying.
+# Login credentials are entered privately in Render, never committed here.
+services:
+  - type: web
+    name: crawlexa-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health/readiness
+    autoDeployTrigger: off
+    envVars:
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: crawlexa-demo-db
+          property: host
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: crawlexa-demo-db
+          property: port
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: crawlexa-demo-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: crawlexa-demo-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: crawlexa-demo-db
+          property: password
+      - key: CRAWLEXA_ADMIN_EMAIL
+        sync: false
+      - key: CRAWLEXA_ADMIN_PASSWORD
+        sync: false
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: WORKER_ENABLED
+        value: "true"
+      - key: MAX_PAGES
+        value: "8"
+      - key: MAX_DESTINATIONS
+        value: "40"
+      - key: MAX_REQUESTS
+        value: "80"
+      - key: PERFORMANCE_ENABLED
+        value: "false"
+      - key: LLM_ENABLED
+        value: "false"
+      - key: LLM_REQUESTS_PER_DAY
+        value: "1"
+      # This is a limited demo, not a bypass of the production egress release gate.
+      - key: DEPLOYMENT_MODE
+        value: development
+databases:
+  - name: crawlexa-demo-db
+    plan: free
+    region: singapore
+    databaseName: crawlexa
+    user: crawlexa
+    postgresMajorVersion: "17"
+    ipAllowList: []

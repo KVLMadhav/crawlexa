@@ -1,0 +1,461 @@
+[
+  {
+    "id": "deb544be-b35b-42b9-bb4a-211325f512c5",
+    "url": "https://books.toscrape.com/",
+    "status": "PARTIAL",
+    "aiStatus": "NOT_REQUESTED",
+    "createdAt": "2026-11-28T20:14:09.983677Z",
+    "configuration": {
+      "maxDepth": 3,
+      "maxPages": 8,
+      "startedAt": "2026-11-28T20:14:10.839230600Z",
+      "userAgent": "SignalAudit/1.0",
+      "maxRequests": 80,
+      "maxDestinations": 40,
+      "performanceEnabled": true,
+      "auditDeadlineSeconds": 240
+    },
+    "pages": 8,
+    "destinations": 40,
+    "requests": 42,
+    "core": {
+      "value": 83.33333333333333,
+      "measuredGroups": 3,
+      "eligibleGroups": 5,
+      "completeness": 0.6,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "extended": {
+      "value": 90.0,
+      "measuredGroups": 5,
+      "eligibleGroups": 8,
+      "completeness": 0.625,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "metrics": [
+      {
+        "group": 1,
+        "name": "Titles & descriptions",
+        "score": 50.0,
+        "pass": 8,
+        "fail": 8,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 2,
+        "name": "Broken internal links",
+        "score": 100.0,
+        "pass": 40,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 3,
+        "name": "Crawl access & indexing",
+        "score": 100.0,
+        "pass": 16,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 4,
+        "name": "Canonical consistency",
+        "score": null,
+        "pass": 0,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 8,
+        "na": 0
+      },
+      {
+        "group": 5,
+        "name": "Measured page performance",
+        "score": null,
+        "pass": 0,
+        "fail": 0,
+        "unknown": 2,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 6,
+        "name": "Main headings",
+        "score": 100.0,
+        "pass": 8,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 7,
+        "name": "Image alternative text",
+        "score": 100.0,
+        "pass": 8,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 8,
+        "name": "Sitemap health & coverage",
+        "score": null,
+        "pass": 0,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 3,
+        "na": 0
+      }
+    ],
+    "performance": [
+      {
+        "url": "https://books.toscrape.com/",
+        "lcpMs": null,
+        "cls": null,
+        "runs": 0,
+        "profile": "Lighthouse mobile simulated throttling",
+        "tool": "Lighthouse 13.6.0",
+        "timestamp": "2026-11-28T20:14:44.759Z",
+        "error": "Isolated lab failed during launching sandboxed Chromium: Error",
+        "configuration": {
+          "cls": null,
+          "url": "https://books.toscrape.com/",
+          "kind": "lab",
+          "runs": 0,
+          "tool": "Lighthouse 13.6.0",
+          "error": "Isolated lab failed during launching sandboxed Chromium: Error",
+          "lcp_ms": null,
+          "profile": "Lighthouse mobile simulated throttling",
+          "timestamp": "2026-11-28T20:14:44.759Z"
+        }
+      }
+    ],
+    "confirmedHttpErrors": []
+  },
+  {
+    "id": "00f9cf9f-2184-44a5-8b67-cce9f8c11d30",
+    "url": "https://the-internet.herokuapp.com/status_codes",
+    "status": "PARTIAL",
+    "aiStatus": "NOT_REQUESTED",
+    "createdAt": "2026-11-28T20:15:20.948577Z",
+    "configuration": {
+      "maxDepth": 3,
+      "maxPages": 8,
+      "startedAt": "2026-11-28T20:15:21.733007900Z",
+      "userAgent": "SignalAudit/1.0",
+      "maxRequests": 80,
+      "maxDestinations": 40,
+      "performanceEnabled": true,
+      "auditDeadlineSeconds": 240
+    },
+    "pages": 8,
+    "destinations": 40,
+    "requests": 42,
+    "core": {
+      "value": 63.24786324786324,
+      "measuredGroups": 3,
+      "eligibleGroups": 5,
+      "completeness": 0.6,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "extended": {
+      "value": 48.29059829059829,
+      "measuredGroups": 6,
+      "eligibleGroups": 8,
+      "completeness": 0.75,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "metrics": [
+      {
+        "group": 1,
+        "name": "Titles & descriptions",
+        "score": 0.0,
+        "pass": 0,
+        "fail": 16,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 2,
+        "name": "Broken internal links",
+        "score": 89.74358974358974,
+        "pass": 35,
+        "fail": 4,
+        "unknown": 2,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 3,
+        "name": "Crawl access & indexing",
+        "score": 100.0,
+        "pass": 16,
+        "fail": 0,
+        "unknown": 2,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 4,
+        "name": "Canonical consistency",
+        "score": null,
+        "pass": 0,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 8,
+        "na": 0
+      },
+      {
+        "group": 5,
+        "name": "Measured page performance",
+        "score": null,
+        "pass": 0,
+        "fail": 0,
+        "unknown": 2,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 6,
+        "name": "Main headings",
+        "score": 12.5,
+        "pass": 1,
+        "fail": 7,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 7,
+        "name": "Image alternative text",
+        "score": 87.5,
+        "pass": 7,
+        "fail": 1,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 8,
+        "name": "Sitemap health & coverage",
+        "score": 0.0,
+        "pass": 0,
+        "fail": 2,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      }
+    ],
+    "performance": [
+      {
+        "url": "https://the-internet.herokuapp.com/status_codes",
+        "lcpMs": null,
+        "cls": null,
+        "runs": 0,
+        "profile": "Lighthouse mobile simulated throttling",
+        "tool": "Lighthouse 13.6.0",
+        "timestamp": "2026-11-28T20:16:06.122Z",
+        "error": "Isolated lab failed during launching sandboxed Chromium: Error",
+        "configuration": {
+          "cls": null,
+          "url": "https://the-internet.herokuapp.com/status_codes",
+          "kind": "lab",
+          "runs": 0,
+          "tool": "Lighthouse 13.6.0",
+          "error": "Isolated lab failed during launching sandboxed Chromium: Error",
+          "lcp_ms": null,
+          "profile": "Lighthouse mobile simulated throttling",
+          "timestamp": "2026-11-28T20:16:06.122Z"
+        }
+      }
+    ],
+    "confirmedHttpErrors": [
+      {
+        "original": "https://the-internet.herokuapp.com/status_codes/404",
+        "destination": "https://the-internet.herokuapp.com/status_codes/404",
+        "httpStatus": 404,
+        "referringPages": [
+          "https://the-internet.herokuapp.com/status_codes"
+        ]
+      },
+      {
+        "original": "https://the-internet.herokuapp.com/status_codes/500",
+        "destination": "https://the-internet.herokuapp.com/status_codes/500",
+        "httpStatus": 500,
+        "referringPages": [
+          "https://the-internet.herokuapp.com/status_codes"
+        ]
+      },
+      {
+        "original": "https://the-internet.herokuapp.com/basic_auth",
+        "destination": "https://the-internet.herokuapp.com/basic_auth",
+        "httpStatus": 401,
+        "referringPages": [
+          "https://the-internet.herokuapp.com/"
+        ]
+      },
+      {
+        "original": "https://the-internet.herokuapp.com/digest_auth",
+        "destination": "https://the-internet.herokuapp.com/digest_auth",
+        "httpStatus": 401,
+        "referringPages": [
+          "https://the-internet.herokuapp.com/"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "70c499fd-5adc-4a6e-98bf-e15421160c5f",
+    "url": "https://plausible.io/",
+    "status": "PARTIAL",
+    "aiStatus": "NOT_REQUESTED",
+    "createdAt": "2026-11-28T20:16:50.518592Z",
+    "configuration": {
+      "maxDepth": 3,
+      "maxPages": 8,
+      "startedAt": "2026-11-28T20:16:52.236231900Z",
+      "userAgent": "SignalAudit/1.0",
+      "maxRequests": 80,
+      "maxDestinations": 40,
+      "performanceEnabled": true,
+      "auditDeadlineSeconds": 240
+    },
+    "pages": 8,
+    "destinations": 40,
+    "requests": 45,
+    "core": {
+      "value": 79.6875,
+      "measuredGroups": 4,
+      "eligibleGroups": 5,
+      "completeness": 0.8,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "extended": {
+      "value": 74.10714285714286,
+      "measuredGroups": 7,
+      "eligibleGroups": 8,
+      "completeness": 0.875,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "metrics": [
+      {
+        "group": 1,
+        "name": "Titles & descriptions",
+        "score": 18.75,
+        "pass": 3,
+        "fail": 13,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 2,
+        "name": "Broken internal links",
+        "score": 100.0,
+        "pass": 40,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 3,
+        "name": "Crawl access & indexing",
+        "score": 100.0,
+        "pass": 16,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 4,
+        "name": "Canonical consistency",
+        "score": 100.0,
+        "pass": 8,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 5,
+        "name": "Measured page performance",
+        "score": null,
+        "pass": 0,
+        "fail": 0,
+        "unknown": 2,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 6,
+        "name": "Main headings",
+        "score": 100.0,
+        "pass": 8,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 7,
+        "name": "Image alternative text",
+        "score": 0.0,
+        "pass": 0,
+        "fail": 8,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 8,
+        "name": "Sitemap health & coverage",
+        "score": 100.0,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      }
+    ],
+    "performance": [
+      {
+        "url": "https://plausible.io/",
+        "lcpMs": null,
+        "cls": null,
+        "runs": 0,
+        "profile": "Lighthouse mobile simulated throttling",
+        "tool": "Lighthouse 13.6.0",
+        "timestamp": "2026-11-28T20:17:54.946Z",
+        "error": "Isolated lab failed during launching sandboxed Chromium: Error",
+        "configuration": {
+          "cls": null,
+          "url": "https://plausible.io/",
+          "kind": "lab",
+          "runs": 0,
+          "tool": "Lighthouse 13.6.0",
+          "error": "Isolated lab failed during launching sandboxed Chromium: Error",
+          "lcp_ms": null,
+          "profile": "Lighthouse mobile simulated throttling",
+          "timestamp": "2026-11-28T20:17:54.946Z"
+        }
+      }
+    ],
+    "confirmedHttpErrors": []
+  }
+]

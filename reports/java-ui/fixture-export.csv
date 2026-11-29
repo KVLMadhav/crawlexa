@@ -1,0 +1,13 @@
+finding_id,metric,status,severity,url,message,evidence
+"F1-b575a38e32ed","1","FAIL","MEDIUM","https://product.example/","Title: one declaration, 30–60 Unicode code points","{""text"":""Short title"",""characters"":11,""declarations"":1}"
+"F1-13a9da4f45c1","1","FAIL","MEDIUM","https://product.example/","Description: one declaration, 70–160 Unicode code points","{""text"":"""",""characters"":0,""declarations"":0}"
+"F3-358dcaca37de","3","PASS","LOW","https://product.example/","Observed indexing directives on an assumed marketing page","{""excluded"":false,""directives"":[],""signalAllowed"":true,""googlebotAllowed"":true}"
+"F3-8e6cdb57d021","3","PASS","LOW","https://product.example/","Observed Googlebot indexing directives (reported separately)","{""directives"":[],""restrictionObserved"":false}"
+"F4-f5483a765a8b","4","ADVISORY","LOW","https://product.example/","No canonical declared; review preferred URL","{}"
+"F6-09a28a62555a","6","PASS","LOW","https://product.example/","One clear nonempty H1 (project convention)","{""count"":1,""headings"":[""Helpful product heading""]}"
+"F7-edfa606c016e","7","FAIL","MEDIUM","https://product.example/","Image alt attributes; empty text may be decorative","{""empty"":0,""total"":1,""images"":[{""alt"":"""",""src"":""https://product.example/example.png"",""hasAlt"":false}],""missing"":1,""nonempty"":0}"
+"F2-5084e8f7896b","2","FAIL","HIGH","https://product.example/old-pricing","Confirmed HTTP error; 403 may restrict access and 429 indicates throttling","{""final"":""https://product.example/gone"",""status"":404,""original"":""https://product.example/old-pricing"",""verifiedAt"":""2026-11-29T07:00:47.719263700Z"",""redirectChain"":[""https://product.example/old-pricing""],""classification"":""HTTP_ERROR"",""referringPages"":[""https://product.example/""]}"
+"F5-d7537680014d","5","UNKNOWN","UNKNOWN","","Isolated browser measurements unavailable or disabled","{""sampling"":""Homepage, then up to two inspected product/pricing pages""}"
+"F8-d54308bf8338","8","ADVISORY","LOW","","Bounded sitemap fetch and parse health","{""files"":[],""complete"":true,""problems"":[]}"
+"F8-12242b29e0aa","8","ADVISORY","LOW","","Sampled coverage of audited intended-indexable canonical pages","{""scope"":""Inspected sample only"",""numerator"":0,""denominator"":1,""inspectedSitemapUrls"":0}"
+"F8-a4ae1a645b25","8","ADVISORY","LOW","","No usable sitemap found; this may be reasonable for a small well-linked site","{}"

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Website audits')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <section class="workspace-hero" aria-labelledby="workspace-title">
+    <div class="hero-copy">
+      <p class="eyebrow">YOUR WEBSITE, IN FOCUS</p>
+      <h1 id="workspace-title">Crawl deeper.<br>Move forward.</h1>
+      <p class="lead">Find the search issues worth fixing, with evidence you can inspect and next steps you can use.</p>
+      <div class="hero-topics"><span>Discover</span><span>Measure</span><span>Improve</span></div>
+    </div>
+    <div class="crawl-map" aria-hidden="true">
+      <svg viewBox="0 0 340 220" fill="none">
+        <path class="map-grid" d="M0 55h340M0 110h340M0 165h340M56 0v220M113 0v220M170 0v220M227 0v220M284 0v220"/>
+        <path class="map-line" d="M170 110 60 45M170 110 280 45M170 110 60 175M170 110 280 175"/>
+        <rect class="map-node" x="35" y="25" width="50" height="40" rx="10"/><path class="map-detail" d="M48 39h24M48 49h15"/>
+        <rect class="map-node" x="255" y="25" width="50" height="40" rx="10"/><path class="map-detail" d="m267 45 7 7 14-15"/>
+        <rect class="map-node" x="35" y="155" width="50" height="40" rx="10"/><path class="map-detail" d="M48 169h24M48 179h15"/>
+        <rect class="map-node" x="255" y="155" width="50" height="40" rx="10"/><path class="map-detail" d="m267 175 7 7 14-15"/>
+        <circle class="map-orbit" cx="170" cy="110" r="49"/><circle class="map-center" cx="170" cy="110" r="35"/>
+        <path class="map-core" d="M180 96a18 18 0 1 0 0 28M174 110l7 7 12-15"/>
+      </svg>
+      <p>See how the pieces connect.</p>
+    </div>
+  </section>
+
+  <section class="panel start-panel" aria-labelledby="start-title">
+    <div class="start-intro">
+      <span class="audit-icon" aria-hidden="true">◎</span>
+      <div><p class="eyebrow">NEW AUDIT</p><h2 id="start-title">Start with a URL.</h2><p class="muted">One website. Eight areas to explore.</p></div>
+    </div>
+    <form id="audit-form">
+      <label for="url">Website URL</label>
+      <div class="url-entry"><span aria-hidden="true">URL</span><input id="url" name="url" type="url" placeholder="https://your-website.com" required maxlength="2048" aria-describedby="url-help form-message"><button id="submit-audit" type="submit">Audit website</button></div>
+      <p class="small muted" id="url-help">Include https://. Public websites only. Your site stays unchanged.</p>
+      <details class="advanced"><summary>Advanced settings</summary><label for="exclusions">Pages intentionally excluded from indexing</label><input id="exclusions" placeholder="/account, /checkout" aria-describedby="exclusions-help"><p id="exclusions-help" class="small muted">Comma-separated path prefixes. These pages remain visible as intentional exclusions.</p></details>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </form>
+    <div class="scope-strip"><span>Bounded page sampling</span><span>Eight metric groups</span><span>Read-only checks</span></div>
+  </section>
+
+  <section class="history" aria-labelledby="history-title">
+    <div class="section-heading"><div><p class="eyebrow">YOUR AUDIT LIBRARY</p><h2 id="history-title">Pick up where you left off.</h2><p class="muted">Saved evidence, ready whenever you are.</p></div><span class="small muted">Newest first</span></div>
+    <div id="history" aria-live="polite"><p class="muted">Loading saved audits…</p></div>
+    <div class="pager"><button class="secondary" id="previous" hidden>Previous</button><button class="secondary" id="next" hidden>More audits</button></div>
+  </section>
+
+  <div class="explain-grid">
+    <div><p class="eyebrow">DISCOVER</p><h3>Look beneath the surface.</h3><p>Explore titles, internal links, indexing rules, images and more.</p></div>
+    <div><p class="eyebrow">MEASURE</p><h3>Get the full context.</h3><p>Inspect each finding. See what passed, what failed and what remains unverified.</p></div>
+    <div><p class="eyebrow">IMPROVE</p><h3>Choose your next move.</h3><p>Focus on observed issues, with optional Gemini advice to help you act.</p></div>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

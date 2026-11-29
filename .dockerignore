@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+target
+node_modules
+legacy-python
+reports
+*.log
+signal_seo.egg-info
+.mypy_cache
+.pytest_cache
+.ruff_cache

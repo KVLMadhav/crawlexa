@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="{{ csrf|default('') }}"><title>{% block title %}Signal · SEO intelligence{% endblock %}</title>
+<link rel="stylesheet" href="/static/app.css"><script src="/static/app.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="/" aria-label="Signal home"><span class="brand-icon" aria-hidden="true">s</span>signal<span class="brand-sub">SEO intelligence</span></a>
+{% if user is defined %}<nav aria-label="Main navigation"><a href="/" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Audits</a>{% if user.role == 'admin' %}<a href="/admin">Workspace</a>{% endif %}<button class="text-button" id="logout">Sign out</button></nav>{% endif %}</header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer><span>Signal</span><span>Measured evidence. Clear next steps.</span><span>Times shown in UTC</span></footer>
+</body></html>

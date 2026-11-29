@@ -1,0 +1,1 @@
+{"p95Ms":104.751,"medianMs":27.9038,"responseBytes":3056300,"successful":50,"timestamp":"2026-11-28T02:59:51.233682500Z","scope":"Alternating saved-report and one-row history reads over loopback; not crawler throughput or production capacity","requests":50,"concurrency":1}

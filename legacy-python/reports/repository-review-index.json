@@ -1,0 +1,223 @@
+[
+  {
+    "repository": "hasini-venisetti/sales-analytics-ai",
+    "commit": "cff6ab565c603a7766be3d3abffbb0f4191035fc",
+    "inspected_files": [
+      "README.md",
+      "docs/AI_USAGE.md",
+      "requirements.txt",
+      "app/__main__.py",
+      "app/config.py",
+      "app/core/challenge_sandbox.py",
+      "app/llm/gemini.py",
+      "app/llm/rule_based.py",
+      "app/main.py",
+      "agents/langgraph_or_adk_demo.py",
+      "app/__init__.py",
+      "app/api/routes.py",
+      "tests/test_api.py",
+      "tests/test_drivers.py",
+      "tests/test_etl.py"
+    ],
+    "test_files_found": [
+      "tests/test_api.py",
+      "tests/test_drivers.py",
+      "tests/test_etl.py",
+      "tests/test_gemini_live.py",
+      "tests/test_guard_security.py",
+      "tests/test_metrics_golden.py",
+      "tests/test_new_features.py",
+      "tests/test_router.py"
+    ],
+    "executed": false
+  },
+  {
+    "repository": "srinidhinarra/ai-bi-assistant",
+    "commit": "cae85b92be7f152085d0aa851193e1481d8ea2d1",
+    "inspected_files": [
+      "AI_USAGE.md",
+      "README.md",
+      "requirements.txt",
+      "ai_engine.py",
+      "load_data.py",
+      "main.py",
+      "fix_dates.py",
+      "test_main.py"
+    ],
+    "test_files_found": [
+      "test_main.py"
+    ],
+    "executed": false
+  },
+  {
+    "repository": "Vaishnaviakula18/RSG-Chatbot",
+    "commit": "ce6df6341a16530289f2584e344df050b534ac59",
+    "inspected_files": [
+      "README.md",
+      "docs/AI_USAGE.md",
+      "requirements.txt",
+      "app/analytics.py",
+      "app/db.py",
+      "app/main.py",
+      "app/nlu.py",
+      "app/service.py",
+      "app/__init__.py",
+      "tests/test_api.py",
+      "tests/test_core.py"
+    ],
+    "test_files_found": [
+      "tests/test_api.py",
+      "tests/test_core.py"
+    ],
+    "executed": false
+  },
+  {
+    "repository": "thriveni2810/mini-bi",
+    "commit": "7f1fe1a1c84a36c5f3a9ce58a00f274afa927b14",
+    "inspected_files": [
+      "AI_USAGE.md",
+      "README.md",
+      "requirements.txt",
+      "app/analytics.py",
+      "app/main.py",
+      "app/__init__.py",
+      "app/data.py",
+      "app/guard.py",
+      "app/interpreter.py",
+      "tests/test_app.py"
+    ],
+    "test_files_found": [
+      "tests/test_app.py"
+    ],
+    "executed": false
+  },
+  {
+    "repository": "Harikasangepu/mini-ai-business-intelligence-assistant",
+    "commit": "f9c4e5d9a85c0a101f137bbd545cde8da1706fad",
+    "inspected_files": [
+      "README.md",
+      "requirements.txt",
+      "app/config.py",
+      "app/data_loader.py",
+      "app/llm_service.py",
+      "app/main.py",
+      "app/query_service.py",
+      "app/__init__.py",
+      "app/database.py",
+      "frontend/dashboard.py",
+      "run_api.py",
+      "test_gemini_connection.py",
+      "tests/test_api.py",
+      "tests/test_data_loader.py"
+    ],
+    "test_files_found": [
+      "test_gemini_connection.py",
+      "tests/test_api.py",
+      "tests/test_data_loader.py",
+      "tests/test_llm_service.py",
+      "tests/test_query_service.py"
+    ],
+    "executed": false
+  },
+  {
+    "repository": "Srilaxmi984/AI_BI_Assistant",
+    "commit": "c2b9acb133fc0a98dcba9501ef22aab60862d97b",
+    "inspected_files": [
+      "README.md",
+      "requirements.txt",
+      "src/config.py",
+      "src/llm_client.py",
+      "run.py",
+      "src/__init__.py",
+      "src/agent.py",
+      "src/analytical_engine.py",
+      "src/api.py",
+      "src/breakdown.py",
+      "src/database.py",
+      "tests/test_agent.py",
+      "tests/test_analytics.py",
+      "tests/test_api.py"
+    ],
+    "test_files_found": [
+      "tests/test_agent.py",
+      "tests/test_analytics.py",
+      "tests/test_api.py",
+      "tests/test_breakdown.py",
+      "tests/test_etl.py",
+      "tests/test_llm.py",
+      "tests/test_llm_extract.py",
+      "tests/test_sql_validator.py"
+    ],
+    "executed": false
+  },
+  {
+    "repository": "aiheka/ai-bi-assistant",
+    "commit": "2a4380455e7f203d4cc1505da186a823576b8662",
+    "inspected_files": [
+      "README.md",
+      "docs/AI_USAGE.md",
+      "requirements.txt",
+      "app/main.py",
+      "app/parser_llm.py",
+      "app/service.py",
+      "app/__init__.py",
+      "app/answers.py",
+      "app/database.py",
+      "app/errors.py",
+      "app/intents.py",
+      "app/parser_rules.py",
+      "tests/test_assistant.py"
+    ],
+    "test_files_found": [
+      "tests/test_assistant.py"
+    ],
+    "executed": false
+  },
+  {
+    "repository": "laharidaram/mini-ai-business-assistant",
+    "commit": "399468b9dd822955a9c22a3ac25c58bdd8e0a08d",
+    "inspected_files": [
+      "README.md",
+      "requirements.txt",
+      "app/db.py",
+      "app/main.py",
+      "app/__init__.py",
+      "app/interpreter.py",
+      "app/queries.py",
+      "tests/test_api.py",
+      "tests/test_logic.py"
+    ],
+    "test_files_found": [
+      "tests/test_api.py",
+      "tests/test_logic.py"
+    ],
+    "executed": false
+  },
+  {
+    "repository": "Veda-Swarup/mini-ai-bi-assistant",
+    "commit": "bbf8a348e1d904cd24c243feacb5aa78014f3669",
+    "inspected_files": [
+      "README.md",
+      "Dockerfile",
+      "requirements.txt",
+      "app/db.py",
+      "app/llm.py",
+      "app/main.py",
+      "app/service.py",
+      "app/__init__.py",
+      "app/etl.py",
+      "app/guard.py",
+      "scripts/golden.py",
+      "tests/test_api.py",
+      "tests/test_etl.py",
+      "tests/test_guard.py"
+    ],
+    "test_files_found": [
+      "tests/test_api.py",
+      "tests/test_etl.py",
+      "tests/test_guard.py",
+      "tests/test_service.py"
+    ],
+    "executed": false
+  }
+]

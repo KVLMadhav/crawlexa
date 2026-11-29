@@ -1,0 +1,200 @@
+[
+  {
+    "id": "13122b1e-bf64-401a-89e9-2053f4e96297",
+    "url": "https://plausible.io/",
+    "status": "PARTIAL",
+    "aiStatus": "NOT_REQUESTED",
+    "createdAt": "2026-11-28T20:26:43.936997Z",
+    "configuration": {
+      "maxDepth": 3,
+      "maxPages": 8,
+      "startedAt": "2026-11-28T20:26:44.806326800Z",
+      "userAgent": "SignalAudit/1.0",
+      "maxRequests": 80,
+      "maxDestinations": 40,
+      "performanceEnabled": true,
+      "auditDeadlineSeconds": 240
+    },
+    "pages": 8,
+    "destinations": 40,
+    "requests": 45,
+    "core": {
+      "value": 83.75,
+      "measuredGroups": 5,
+      "eligibleGroups": 5,
+      "completeness": 0.9418604651162791,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "extended": {
+      "value": 77.34375,
+      "measuredGroups": 8,
+      "eligibleGroups": 8,
+      "completeness": 0.9252336448598131,
+      "provisional": true,
+      "version": "equal-groups-1.0"
+    },
+    "metrics": [
+      {
+        "group": 1,
+        "name": "Titles & descriptions",
+        "score": 18.75,
+        "pass": 3,
+        "fail": 13,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 2,
+        "name": "Broken internal links",
+        "score": 100.0,
+        "pass": 40,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 3,
+        "name": "Crawl access & indexing",
+        "score": 100.0,
+        "pass": 16,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 4,
+        "name": "Canonical consistency",
+        "score": 100.0,
+        "pass": 8,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 5,
+        "name": "Measured page performance",
+        "score": 100.0,
+        "pass": 1,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 6,
+        "name": "Main headings",
+        "score": 100.0,
+        "pass": 8,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 7,
+        "name": "Image alternative text",
+        "score": 0.0,
+        "pass": 0,
+        "fail": 8,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      },
+      {
+        "group": 8,
+        "name": "Sitemap health & coverage",
+        "score": 100.0,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 1,
+        "advisory": 0,
+        "na": 0
+      }
+    ],
+    "performance": [
+      {
+        "url": "https://plausible.io/",
+        "lcpMs": 2307.875,
+        "cls": 0.0,
+        "runs": 1,
+        "profile": "Lighthouse mobile simulated throttling",
+        "tool": "Lighthouse 13.6.0",
+        "timestamp": "2026-11-28T20:27:12.093Z",
+        "error": null,
+        "configuration": {
+          "cls": 0,
+          "url": "https://plausible.io/",
+          "kind": "lab",
+          "runs": 1,
+          "tool": "Lighthouse 13.6.0",
+          "bytes": 286362,
+          "error": null,
+          "lcp_ms": 2307.875,
+          "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "profile": "Lighthouse mobile simulated throttling",
+          "requests": 20,
+          "settings": {
+            "locale": "en-US",
+            "output": "json",
+            "channel": "node",
+            "auditMode": false,
+            "blankPage": "about:blank",
+            "formFactor": "mobile",
+            "gatherMode": false,
+            "onlyAudits": null,
+            "skipAudits": null,
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4,
+              "downloadThroughputKbps": 1474.5600000000002
+            },
+            "extraHeaders": null,
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 30000,
+            "onlyCategories": [
+              "performance"
+            ],
+            "skipAboutBlank": false,
+            "debugNavigation": false,
+            "pauseAfterFcpMs": 1000,
+            "screenEmulation": {
+              "width": 412,
+              "height": 823,
+              "mobile": true,
+              "disabled": false,
+              "deviceScaleFactor": 1.75
+            },
+            "ignoreStatusCode": false,
+            "pauseAfterLoadMs": 1000,
+            "throttlingMethod": "simulate",
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome/156.0.0.0 Mobile Safari/537.36 SignalAudit/0.1",
+            "blockedUrlPatterns": null,
+            "cpuQuietThresholdMs": 1000,
+            "disableStorageReset": false,
+            "usePassiveGathering": false,
+            "precomputedLanternData": null,
+            "networkQuietThresholdMs": 1000,
+            "additionalTraceCategories": null,
+            "disableFullPageScreenshot": false
+          },
+          "timestamp": "2026-11-28T20:27:12.093Z"
+        }
+      }
+    ],
+    "confirmedHttpErrors": []
+  }
+]

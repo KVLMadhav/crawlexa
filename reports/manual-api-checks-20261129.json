@@ -1,0 +1,54 @@
+{
+  "tests": [
+    {
+      "case": "invalid scheme",
+      "expected": 422,
+      "actual": 422,
+      "result": "PASS"
+    },
+    {
+      "case": "loopback",
+      "expected": 422,
+      "actual": 422,
+      "result": "PASS"
+    },
+    {
+      "case": "missing submission key",
+      "expected": 400,
+      "actual": 400,
+      "result": "PASS"
+    },
+    {
+      "case": "missing csrf",
+      "expected": 403,
+      "actual": 403,
+      "result": "PASS"
+    },
+    {
+      "case": "unknown audit",
+      "expected": 404,
+      "actual": 404,
+      "result": "PASS"
+    },
+    {
+      "case": "invalid UUID",
+      "expected": 400,
+      "actual": 400,
+      "result": "PASS"
+    },
+    {
+      "case": "unsupported export",
+      "expected": 422,
+      "actual": 422,
+      "result": "PASS"
+    },
+    {
+      "case": "no session",
+      "expected": 401,
+      "actual": 401,
+      "result": "PASS"
+    }
+  ],
+  "baseUrl": "http://127.0.0.1:8099",
+  "capturedAt": "2026-11-28T20:15:47.4206041Z"
+}
